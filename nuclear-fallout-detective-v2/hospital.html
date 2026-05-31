@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>东京大学医院 - 核沉降物的侦探</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="body-investigation">
+
+  <!-- 胶片颗粒滤镜 -->
+  <svg style="display:none" aria-hidden="true">
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </svg>
+
+  <!-- ========== 顶部状态栏 ========== -->
+  <header class="top-bar">
+    <div class="top-bar-left">
+      <h1 class="location-label">调查点2：东京大学医院</h1>
+      <span class="evidence-counter">
+        已收集证据：<span id="evidence-count">0</span>/1
+      </span>
+    </div>
+    <button class="btn-official" id="btn-official" aria-label="查看官方说法">
+      📄 查看官方说法
+    </button>
+  </header>
+
+  <!-- ========== 病房主场景 ========== -->
+  <main class="room" id="room-scene">
+
+    <!-- 开场字幕 -->
+    <div class="hospital-subtitle" id="hospital-subtitle"></div>
+
+    <!-- 墙壁区域 -->
+    <div class="hospital-wall"></div>
+
+    <!-- 半开病房门 -->
+    <div class="hospital-door">
+      <div class="hospital-door-frame">
+        <div class="hospital-door-panel hospital-door-panel--open"></div>
+        <div class="hospital-door-sign">314号室 · 特别病室</div>
+      </div>
+    </div>
+
+    <!-- 空病床 -->
+    <div class="hospital-bed">
+      <div class="hospital-bed-frame">
+        <div class="hospital-bed-head"></div>
+        <div class="hospital-bed-mattress"></div>
+        <div class="hospital-bed-foot"></div>
+      </div>
+      <!-- 床尾病号服 -->
+      <div class="hospital-gown"></div>
+    </div>
+
+    <!-- 床头柜 -->
+    <div class="hospital-nightstand">
+      <div class="hospital-nightstand-top"></div>
+      <div class="hospital-nightstand-drawer"></div>
+    </div>
+
+    <!-- 老式收音机（可选交互） -->
+    <div class="room-object room-object--hospital-radio"
+         id="obj-radio"
+         data-label="美国政府表示，太平洋核试验未造成人员伤亡。"
+         aria-label="老式收音机">
+      <div class="mini-radio-body"></div>
+      <div class="mini-radio-antenna"></div>
+    </div>
+
+    <!-- 枯萎花束（可选交互） -->
+    <div class="room-object room-object--flowers"
+         id="obj-flowers"
+         data-label="久保山生前最喜欢百合花。"
+         aria-label="枯萎花束">
+    </div>
+
+    <!-- 护士便条（可选交互） -->
+    <div class="room-object room-object--nurse-note"
+         id="obj-nurse-note"
+         data-label="3月23日。患者问我：'我会死吗？'我答不出来。"
+         aria-label="护士便条">
+    </div>
+
+    <!-- 病历夹（核心交互） -->
+    <div class="chart-container" id="chart-container">
+      <div class="chart-glow"></div>
+      <div class="chart-clipboard">
+        <div class="chart-clip"></div>
+        <div class="chart-board">
+          <div class="chart-paper"></div>
+          <div class="chart-paper chart-paper--2"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 工具提示 -->
+    <div class="tooltip" id="tooltip"></div>
+  </main>
+
+  <!-- ========== 病历阅读弹窗 ========== -->
+  <div class="chart-modal hidden" id="chart-modal">
+    <div class="chart-modal-bg"></div>
+    <div class="chart-modal-pages">
+      <div class="chart-modal-content" id="chart-modal-text"></div>
+
+      <!-- 对比面板（阅读完后自动出现） -->
+      <div class="comparison-panel hidden" id="comparison-panel">
+        <div class="comparison-title">医学事实与官方声明对照</div>
+
+        <div class="comparison-row">
+          <div class="comparison-cell comparison-cell--official">
+            <div class="comparison-label">官方说</div>
+            <div class="comparison-text">危险轻微</div>
+          </div>
+          <div class="comparison-cell comparison-cell--medical">
+            <div class="comparison-label">病历显示</div>
+            <div class="comparison-text">持续全身性放射损伤</div>
+          </div>
+        </div>
+
+        <div class="comparison-row">
+          <div class="comparison-cell comparison-cell--official">
+            <div class="comparison-label">官方说</div>
+            <div class="comparison-text">局部影响</div>
+          </div>
+          <div class="comparison-cell comparison-cell--medical">
+            <div class="comparison-label">病历显示</div>
+            <div class="comparison-text">多系统损伤</div>
+          </div>
+        </div>
+
+        <div class="comparison-row">
+          <div class="comparison-cell comparison-cell--official">
+            <div class="comparison-label">官方说</div>
+            <div class="comparison-text">化学刺激</div>
+          </div>
+          <div class="comparison-cell comparison-cell--medical">
+            <div class="comparison-label">病历显示</div>
+            <div class="comparison-text">持续放射性污染</div>
+          </div>
+        </div>
+
+        <div class="comparison-conclusion">
+          距离爆炸已超过16天。<br>
+          患者仍持续受到辐射影响。<br>
+          官方解释无法解释现有医学记录。
+        </div>
+      </div>
+    </div>
+    <button class="chart-modal-close hidden" id="chart-close">✕</button>
+  </div>
+
+  <!-- ========== 档案卡 #002 ========== -->
+  <div class="archive-overlay hidden" id="archive-overlay">
+    <div class="archive-card">
+      <div class="archive-card-header">
+        <span class="archive-card-id">档案卡 #002</span>
+        <span class="archive-card-stamp">EVIDENCE</span>
+      </div>
+      <div class="archive-card-body">
+        <div class="archive-card-source">
+          <span class="archive-card-label">来源：</span>东京大学医院病历
+        </div>
+        <div class="archive-card-info">
+          <span class="archive-card-label">关键信息：</span>
+          <ul class="archive-card-list">
+            <li>白血球严重下降</li>
+            <li>骨髓功能受损</li>
+            <li>体表残留放射性</li>
+            <li>累积剂量250-330 rad</li>
+            <li>内部污染存在</li>
+          </ul>
+          <div class="archive-card-verdict">
+            官方"低危害"说法无法成立。
+          </div>
+        </div>
+      </div>
+      <button class="archive-card-btn" id="btn-next">继续调查 → 实验室</button>
+    </div>
+  </div>
+
+  <!-- ========== 官方说法面板（升级版：2条声明） ========== -->
+  <div class="official-panel hidden" id="official-panel">
+    <div class="official-panel-overlay"></div>
+    <div class="official-panel-card">
+      <button class="official-panel-close" id="official-close">✕</button>
+      <div class="official-panel-header">
+        <div class="official-panel-emblem">AEC</div>
+        <div class="official-panel-title">美国原子能委员会</div>
+      </div>
+
+      <!-- 声明一 -->
+      <div class="official-statement">
+        <div class="official-panel-subtitle">官方声明</div>
+        <div class="official-panel-date">1954年3月31日</div>
+        <div class="official-panel-body">
+          <p>放射性沉降物水平远低于对人体造成危害的阈值。</p>
+        </div>
+      </div>
+
+      <div class="official-divider"></div>
+
+      <!-- 声明二 -->
+      <div class="official-statement">
+        <div class="official-panel-subtitle">后续声明</div>
+        <div class="official-panel-date">1954年4月2日</div>
+        <div class="official-panel-body">
+          <p>日本渔民的症状主要来自珊瑚灰造成的化学刺激。长期健康风险微不足道。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="hospital.js"></script>
+</body>
+</html>

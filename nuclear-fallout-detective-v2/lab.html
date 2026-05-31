@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>东京大学化学实验室 - 核沉降物的侦探</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="body-investigation body-lab">
+
+  <svg style="display:none" aria-hidden="true">
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </svg>
+
+  <header class="top-bar">
+    <div class="top-bar-left">
+      <h1 class="location-label" id="lab-location-label">调查点3：东京大学实验室</h1>
+      <span class="evidence-counter">
+        已收集证据：<span id="lab-evidence-count">0</span>/2
+      </span>
+    </div>
+    <button class="btn-official" id="lab-btn-official" aria-label="查看官方说法" data-action="show-official">
+      查看官方说法
+    </button>
+  </header>
+
+  <main class="room lab-room" id="lab-scene">
+    <div class="lab-subtitle" id="lab-subtitle">Tokyo University · Chemistry Laboratory · April 1954</div>
+
+    <div class="lab-wall">
+      <div class="lab-window">
+        <div class="withered-plant">
+          <div class="plant-pot"></div>
+          <div class="plant-stem plant-stem--one"></div>
+          <div class="plant-stem plant-stem--two"></div>
+          <div class="plant-leaf plant-leaf--one"></div>
+          <div class="plant-leaf plant-leaf--two"></div>
+        </div>
+      </div>
+      <div class="lab-bookshelf">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <div class="lab-blackboard">
+        <p>U-238 + n → U-237</p>
+        <p>Sr-90 · Cs-137</p>
+        <p>CaCO₃ + fission products</p>
+      </div>
+    </div>
+
+    <div class="lab-floor"></div>
+
+    <div class="lab-table">
+      <div class="lab-table-top">
+        <div class="glassware beaker"></div>
+        <div class="glassware tube tube--one"></div>
+        <div class="glassware tube tube--two"></div>
+
+        <button class="lab-evidence lab-evidence--ash" id="ash-sample" type="button" aria-label="灰烬样本瓶" data-action="collect-ash">
+          <span class="evidence-glow"></span>
+          <span class="ash-bottle">
+            <span class="ash-powder"></span>
+          </span>
+          <span class="evidence-tag">灰烬样本瓶</span>
+          <span class="investigated-badge">已调查</span>
+        </button>
+
+        <button class="lab-evidence lab-evidence--note" id="kimura-note" type="button" aria-label="木村健二郎的实验笔记" data-action="collect-note">
+          <span class="evidence-glow"></span>
+          <span class="open-notebook">
+            <span class="notebook-page notebook-page--left"></span>
+            <span class="notebook-page notebook-page--right"></span>
+          </span>
+          <span class="evidence-tag">木村健二郎的实验笔记</span>
+          <span class="investigated-badge">已调查</span>
+        </button>
+
+        <div class="geiger-counter" aria-hidden="true">
+          <div class="geiger-face">
+            <div class="geiger-scale"></div>
+            <div class="geiger-needle"></div>
+          </div>
+          <div class="geiger-body"></div>
+          <div class="geiger-click">咔嗒 · 咔嗒</div>
+        </div>
+      </div>
+      <div class="lab-table-legs"></div>
+    </div>
+  </main>
+
+  <section class="lab-reading hidden" id="lab-reading" aria-live="polite">
+    <div class="lab-reading-card">
+      <button class="lab-reading-close" id="lab-reading-close" type="button">×</button>
+      <div class="lab-reading-title" id="lab-reading-title"></div>
+      <div class="lab-reading-text" id="lab-reading-text"></div>
+    </div>
+  </section>
+
+  <div class="archive-overlay hidden" id="lab-archive-overlay">
+    <div class="archive-card">
+      <div class="archive-card-header">
+        <span class="archive-card-id" id="lab-card-id">档案卡#003</span>
+        <span class="archive-card-stamp">EVIDENCE</span>
+      </div>
+      <div class="archive-card-body">
+        <div class="archive-card-source">
+          <span class="archive-card-label">来源：</span><span id="lab-card-source"></span>
+        </div>
+        <div class="archive-card-info">
+          <span class="archive-card-label">关键信息：</span>
+          <p id="lab-card-info"></p>
+        </div>
+      </div>
+      <button class="archive-card-btn" id="lab-card-close" type="button">收起档案卡</button>
+    </div>
+  </div>
+
+  <div class="lab-compare-modal hidden" id="lab-compare-modal">
+    <div class="lab-compare-card">
+      <h2>将证据与官方声明对照</h2>
+      <p>官方说：“日本船员的皮肤症状是由于珊瑚灰的化学作用。”</p>
+      <p><strong>木村笔记证明：</strong><br>灰烬中含有铀-237，这是核裂变的独特产物。<br>珊瑚灰只是载体，真正起作用的是放射性同位素。<br>化学灼伤无法解释：白细胞下降、骨髓抑制、体表残留放射性。</p>
+      <p class="lab-conclusion">结论：官方解释不符合物理和医学事实。</p>
+      <button class="archive-card-btn" id="lab-compare-close" type="button">记录此矛盾</button>
+    </div>
+  </div>
+
+  <div class="official-panel hidden" id="lab-official-panel">
+    <div class="official-panel-overlay"></div>
+    <div class="official-panel-card">
+      <button class="official-panel-close" id="lab-official-close" type="button">×</button>
+      <div class="official-panel-header">
+        <div class="official-panel-emblem">AEC</div>
+        <div class="official-panel-title">美国原子能委员会</div>
+      </div>
+
+      <div class="official-statement">
+        <div class="official-panel-subtitle">官方声明</div>
+        <div class="official-panel-date">1954年3月31日</div>
+        <div class="official-panel-body">
+          <p>放射性沉降物水平远低于对人体造成危害的阈值。</p>
+        </div>
+      </div>
+
+      <div class="official-divider"></div>
+
+      <div class="official-statement">
+        <div class="official-panel-subtitle">后续声明</div>
+        <div class="official-panel-date">1954年4月</div>
+        <div class="official-panel-body">
+          <p>日本渔民的症状主要来自珊瑚灰造成的化学刺激。长期健康风险微不足道。</p>
+        </div>
+      </div>
+
+      <div class="official-divider official-extra hidden" id="official-extra-divider"></div>
+
+      <div class="official-statement official-extra hidden" id="official-extra-statement">
+        <div class="official-panel-subtitle">美国原子能委员会·补充说明</div>
+        <div class="official-panel-date">1954年4月后</div>
+        <div class="official-panel-body">
+          <p>“日本科学家的检测结果尚未得到美国实验室的独立验证。关于铀-237的发现，AEC不予置评。”</p>
+          <p class="official-note">说明：此条故意留出破绽，表现官方回避关键证据。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lab-bottom-action hidden" id="lab-bottom-action">
+    <button class="archive-button" id="lab-to-pairing" type="button" data-action="go-pairing">整理全部证据→进入配对挑战</button>
+  </div>
+
+  <section class="pairing-screen hidden" id="pairing-screen">
+    <div class="pairing-card">
+      <h2>配对挑战：将官方声明与真实记录配对</h2>
+      <div class="pairing-stats">
+        <span>已完成配对：<strong id="pairing-complete-count">0</strong>/4</span>
+        <span>错误次数：<strong id="pairing-error-count">0</strong></span>
+      </div>
+      <p class="pairing-help">先点击左侧官方声明，再点击右侧真实记录。</p>
+      <div class="pairing-feedback" id="pairing-feedback">等待选择第一条声明。</div>
+
+      <div class="pairing-board">
+        <div class="pairing-column">
+          <h3>官方声明</h3>
+          <button class="pair-item pair-left" type="button" data-pair="A">核试验区域是安全控制范围，未预见日本渔船会受到严重影响。</button>
+          <button class="pair-item pair-left" type="button" data-pair="B">日本船员的皮肤症状是由于珊瑚灰的化学作用。</button>
+          <button class="pair-item pair-left" type="button" data-pair="C">影响是局部且有限的。</button>
+          <button class="pair-item pair-left" type="button" data-pair="D">公开声明淡化风险。</button>
+        </div>
+
+        <div class="pairing-column">
+          <h3>真实记录</h3>
+          <button class="pair-item pair-right" type="button" data-pair="B">木村健二郎从灰烬中检测出铀-237，证明灰烬受核裂变产物污染。</button>
+          <button class="pair-item pair-right" type="button" data-pair="D">内部文件显示官方同时掌握更严重的污染和健康风险信息。</button>
+          <button class="pair-item pair-right" type="button" data-pair="A">船员出现掉发、皮肤损伤、白细胞下降等身体异常。</button>
+          <button class="pair-item pair-right" type="button" data-pair="C">放射性沉降物随大气和海洋扩散，污染范围超过单一渔船。</button>
+        </div>
+      </div>
+
+      <div class="pairing-legend">
+        <p>A组：安全声明vs船员身体损伤</p>
+        <p>B组：珊瑚灰解释vs铀-237发现</p>
+        <p>C组：局部影响vs全球污染</p>
+        <p>D组：同日双重文件（GAC内部记录vs公开声明）</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ending-screen hidden" id="ending-screen">
+    <div class="ending-card">
+      <div class="archive-stamp">FINAL FILE</div>
+      <h2 id="ending-title"></h2>
+      <p id="ending-text"></p>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

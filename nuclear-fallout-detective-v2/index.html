@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>核沉降物的侦探</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <svg style="display:none" aria-hidden="true">
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </svg>
+
+  <main id="app">
+    <section class="intro-scene" id="intro-scene" aria-label="开篇引导动画">
+      <img class="intro-bg" id="intro-bg" src="assets/intro-radio.jpg" alt="">
+      <div class="intro-overlay"></div>
+      <div class="intro-film-grain"></div>
+      <div class="intro-wave hidden" id="intro-wave" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <button class="intro-skip" id="intro-skip" type="button">跳过 &gt;</button>
+      <div class="intro-text" id="intro-text" aria-live="polite"></div>
+      <div class="intro-hint" id="intro-hint">点击屏幕继续 ˅</div>
+      <button class="intro-start-btn hidden" id="btn-start" type="button" data-action="go-kubo">开始调查</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

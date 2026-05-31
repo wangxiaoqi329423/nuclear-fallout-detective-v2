@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>调查 - 核沉降物的侦探</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="body-investigation">
+
+  <!-- ========== 顶部状态栏 ========== -->
+  <header class="top-bar">
+    <div class="top-bar-left">
+      <h1 class="location-label">调查点1：久保山家</h1>
+      <span class="evidence-counter">
+        已收集证据：<span id="evidence-count">0</span>/1
+      </span>
+    </div>
+    <button class="btn-official" id="btn-official" aria-label="查看官方说法">
+      📄 查看官方说法
+    </button>
+  </header>
+
+  <!-- ========== 日式房间主场景 ========== -->
+  <main class="room" id="room-scene">
+
+    <!-- 墙壁 + 拉门区域 -->
+    <div class="room-wall">
+      <div class="fusuma fusuma--left">
+        <div class="fusuma-panel"></div>
+        <div class="fusuma-panel"></div>
+      </div>
+      <div class="fusuma fusuma--right">
+        <div class="fusuma-panel"></div>
+        <div class="fusuma-panel"></div>
+      </div>
+      <!-- 窗户光源 -->
+      <div class="window-light"></div>
+    </div>
+
+    <!-- 榻榻米地板 -->
+    <div class="room-floor">
+      <div class="tatami tatami--1"></div>
+      <div class="tatami tatami--2"></div>
+      <div class="tatami tatami--3"></div>
+      <div class="tatami tatami--4"></div>
+
+      <!-- 可选交互：红色儿童毛衣 -->
+      <div class="room-object room-object--sweater"
+           id="obj-sweater"
+           data-label="红色儿童毛衣，只织完了左袖。"
+           aria-label="红色儿童毛衣">
+      </div>
+
+      <!-- 可选交互：家庭照片 -->
+      <div class="room-object room-object--photo"
+           id="obj-photo"
+           data-label="照片中的久保山穿着西装，微笑着。"
+           aria-label="家庭照片">
+      </div>
+
+      <!-- 可选交互：妻子的便条 -->
+      <div class="room-object room-object--note"
+           id="obj-note"
+           data-label="不要让我的死白费。"
+           aria-label="妻子的便条">
+      </div>
+
+      <!-- 主交互：日记本 -->
+      <div class="diary-container" id="diary-container">
+        <div class="diary-glow"></div>
+        <div class="diary-book" id="diary-book">
+          <div class="diary-cover diary-cover--left"></div>
+          <div class="diary-spine"></div>
+          <div class="diary-cover diary-cover--right">
+            <div class="diary-page diary-page--1"></div>
+            <div class="diary-page diary-page--2"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 工具提示 -->
+    <div class="tooltip" id="tooltip"></div>
+  </main>
+
+  <!-- ========== 日记阅读全屏弹窗 ========== -->
+  <div class="diary-modal hidden" id="diary-modal">
+    <div class="diary-modal-bg"></div>
+    <div class="diary-modal-pages">
+      <div class="diary-modal-content" id="diary-modal-text"></div>
+    </div>
+    <button class="diary-modal-close hidden" id="diary-close">✕</button>
+  </div>
+
+  <!-- ========== 档案卡弹窗 ========== -->
+  <div class="archive-overlay hidden" id="archive-overlay">
+    <div class="archive-card">
+      <div class="archive-card-header">
+        <span class="archive-card-id">档案卡 #001</span>
+        <span class="archive-card-stamp">EVIDENCE</span>
+      </div>
+      <div class="archive-card-body">
+        <div class="archive-card-source">
+          <span class="archive-card-label">来源：</span>久保山家日记
+        </div>
+        <div class="archive-card-info">
+          <span class="archive-card-label">关键信息：</span>
+          <ul class="archive-card-list">
+            <li>异常闪光</li>
+            <li>白色灰烬</li>
+            <li>脱发</li>
+            <li>灼烧感</li>
+            <li>白细胞下降</li>
+          </ul>
+        </div>
+      </div>
+      <button class="archive-card-btn" id="btn-next">下一步：医院调查</button>
+    </div>
+  </div>
+
+  <!-- ========== 官方说法侧边面板 ========== -->
+  <div class="official-panel hidden" id="official-panel">
+    <div class="official-panel-overlay"></div>
+    <div class="official-panel-card">
+      <button class="official-panel-close" id="official-close">✕</button>
+      <div class="official-panel-header">
+        <div class="official-panel-emblem">AEC</div>
+        <div class="official-panel-title">美国原子能委员会</div>
+        <div class="official-panel-subtitle">官方声明</div>
+        <div class="official-panel-date">1954年3月31日</div>
+      </div>
+      <div class="official-panel-body">
+        <p>放射性沉降物水平远低于对人体造成危害的阈值。</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="investigation.js"></script>
+</body>
+</html>
